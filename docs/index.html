@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="一条 CI 检查从提议到生效，看看 Mnema 如何让编程助手查到正确的发布流程。">
+<title>Mnema · 一次发布流程变更</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6f6fb;color:#22263a;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+  header,main{max-width:1160px;margin:auto;padding:0 28px}
+  header{display:flex;align-items:center;gap:20px;height:84px}
+  header strong{font:700 28px Georgia,serif;letter-spacing:-1px;margin-right:auto}
+  header strong::before{content:'';display:inline-block;width:19px;height:22px;margin:0 12px 0 5px;transform:skewY(-13deg);border-radius:4px;background:#5749be;box-shadow:-4px 4px #b7b0f1}
+  a{color:#5146ae;text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+  main{display:grid;grid-template-columns:2fr 3fr;gap:42px;align-items:center;padding-bottom:32px}
+  small{font-size:13px;color:#6257bb;font-weight:600;letter-spacing:1px}
+  h1{margin:12px 0;font-size:clamp(30px,3vw,40px);line-height:1.28;letter-spacing:-.04em;text-wrap:balance}
+  p{color:#555b71;margin:18px 0 26px}
+  nav{display:grid;gap:6px}
+  button{cursor:pointer;background:none;border:1px solid transparent;border-radius:12px;padding:12px 14px;text-align:left;color:#555b71;font:inherit}
+  button:hover{background:#eeecff}button[aria-pressed=true]{border-color:#d5d0ff;background:#fff;color:#4236ad;box-shadow:0 4px 12px #22295207}
+  button b{font:600 13px ui-monospace,monospace;margin-right:14px;color:#756bbc}
+  figure{margin:0;min-width:0;background:#eeedf7;border:1px solid #e5e2f0;border-radius:22px;padding:22px}
+  img{display:block;width:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 6px 24px #2229520d}
+  .screen{height:clamp(440px,69vh,710px);display:grid;place-items:center;grid-template-rows:100%;grid-template-columns:100%}
+  figcaption{font-size:14px;min-height:3.4em;margin:16px auto 0;max-width:520px;color:#424961;text-align:center}
+  @media(max-width:820px){header{height:64px;gap:14px}header,main{padding-inline:18px}main{display:block}h1{font-size:27px;margin:6px 0}p{margin:8px 0 16px;font-size:15px}nav{grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px}button{font-size:14px;padding:8px}button b{margin-right:6px}figure{padding:12px}.screen{height:auto}img{height:auto;max-height:none}figcaption{margin:12px auto 0}}
+</style>
+</head>
+<body>
+<header><strong>Mnema</strong><a href="https://github.com/MinaseSuzune/Mnema#本地运行">本地运行</a><a href="https://github.com/MinaseSuzune/Mnema">GitHub ↗</a></header>
+<main>
+  <section>
+    <small>ATLAS　/　工作台实录</small>
+    <h1>这条检查，已经算进发布流程了吗？</h1>
+    <p>上次上线漏了两张地图瓦片。团队提议让 CI 在发布前检查文件是否齐全。新会话里，编程助手该按哪一版写脚本？</p>
+    <nav aria-label="切换实录画面">
+      <button aria-pressed="true" data-image="before.webp" data-caption="待审提议已经存在。此时查询发布流程，返回的仍是人工验收后部署的第 19 号记录。"><b>01</b>查现行方案</button>
+      <button aria-pressed="false" data-image="review.webp" data-caption="对照原方案和新提议，核对检查命令、失败条件和修改理由后，开发者批准了第 20 号记录。"><b>02</b>审核提议</button>
+      <button aria-pressed="false" data-image="after.webp" data-caption="再问同一个问题，现行记录已经换成第 20 号。CI 先执行 pnpm check:tiles，失败就停止发布。"><b>03</b>原题重查</button>
+      <button aria-pressed="false" data-image="history.webp" data-caption="旧方案保留在历史里。沿着版本记录，可以找回这次变更的理由和复盘原文。"><b>04</b>回看历史</button>
+    </nav>
+  </section>
+  <figure><div class="screen"><img src="before.webp" alt="Atlas 工作台：查现行方案"></div><figcaption aria-live="polite"></figcaption></figure>
+</main>
+<script>
+  const steps = document.querySelectorAll('nav button');
+  const screenImage = document.querySelector('img');
+  function select(step) {
+    for (const button of steps) button.setAttribute('aria-pressed', String(step === button));
+    screenImage.src = step.dataset.image;
+    screenImage.alt = 'Atlas 工作台：' + step.textContent.slice(2);
+    document.querySelector('figcaption').textContent = step.dataset.caption;
+  }
+  for (const step of steps) step.onclick = () => select(step);
+  select(steps[0]);
+</script>
+</body>
+</html>
