@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite*
+*.db
+*.db-*
+*.log
+/data/
+/models/
+*.egg-info/
+/build/
+/dist/
+.ruff_cache/

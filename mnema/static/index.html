@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mnema · 项目决策</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header>
+  <strong class="brand"><i class="mark" aria-hidden="true"></i>Mnema</strong>
+  <span class="subtitle">项目决策</span>
+  <button id="mode" class="quiet">检索模式</button>
+  <button id="mcp" hidden>MCP 接入</button>
+</header>
+<div class="layout">
+  <aside>
+    <div class="row"><h2>项目</h2><button id="create" class="quiet">＋ 新建项目</button></div>
+    <nav id="projects" aria-label="切换项目"></nav>
+    <details id="archive"><summary>已归档</summary><nav id="archived" aria-label="已归档项目"></nav></details>
+    <button id="demo">载入示例项目</button>
+  </aside>
+  <main>
+    <div id="notice" role="status"></div>
+    <section id="welcome" hidden>
+      <i class="mark" aria-hidden="true"></i>
+      <h1>创建第一个项目</h1>
+      <p>记下讨论，提交提议。审核通过后，决策才会生效。</p>
+      <div class="actions"><button class="primary" id="start">新建项目</button><button id="sample">试用 Atlas 示例</button></div>
+    </section>
+    <section id="workspace" hidden>
+      <div class="row heading">
+        <div><div class="eyebrow" id="number"></div><h1 id="name"></h1></div>
+        <div class="actions"><button id="manage">项目设置</button><button id="refresh">刷新</button></div>
+      </div>
+      <div class="columns">
+        <section class="library">
+          <div id="compose" class="actions">
+            <button id="note">＋ 写笔记</button><button id="propose" class="primary">＋ 提决策</button><button id="extract">AI 提取</button>
+          </div>
+          <nav id="filters" aria-label="内容筛选"></nav>
+          <form id="search" class="actions" role="search">
+            <input type="search" id="query" maxlength="500" placeholder="搜索项目内容" aria-label="搜索项目内容">
+            <button>搜索</button><button type="button" class="quiet" id="clear" hidden>清除</button>
+          </form>
+          <div id="entries" aria-live="polite"></div>
+          <div class="row pager"><span id="total"></span><div class="actions"><button id="prev">上一页</button><button id="next">下一页</button></div></div>
+        </section>
+        <section class="assistant">
+          <h2 id="ask-title">查项目资料</h2><p id="hint"></p>
+          <div id="examples" class="actions" hidden>
+            <button>发布流程是什么？</button><button>为什么更换包管理器？</button><button>如何本地预览？</button>
+          </div>
+          <form id="ask">
+            <textarea id="question" rows="3" maxlength="500" required aria-label="项目问题" placeholder="输入问题或关键词"></textarea>
+            <div class="row"><label><input type="checkbox" id="history"> 包含已替代决策</label><button class="primary" id="send">查资料</button></div>
+          </form>
+          <div id="answer" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog aria-labelledby="dialog-title">
+  <div class="row"><h2 id="dialog-title"></h2><button id="close" class="quiet" aria-label="关闭">×</button></div>
+  <div id="content"></div><p id="error" role="alert"></p>
+</dialog>
+</body>
+</html>
