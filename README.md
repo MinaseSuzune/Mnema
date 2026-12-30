@@ -2,13 +2,15 @@
 
 [![Tests](https://github.com/MinaseSuzune/Mnema/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/MinaseSuzune/Mnema/actions/workflows/test.yml) · [MIT License](LICENSE)
 
-**[工作台实录](https://minasesuzune.github.io/Mnema/)** · [本地运行](#本地运行) · [接入 MCP](#连接编程助手) · [检索对照](#检索对照)
+**[交互演示](https://minasesuzune.github.io/Mnema/)** · [本地运行](#本地运行) · [接入 MCP](#连接编程助手) · [检索对照](#检索对照)
 
 **给开发者和编程助手共用的本地项目决策簿。**
 
 上次发版漏了两张地图瓦片。助手提议在 CI 里加一道 `pnpm check:tiles`。下个会话来写发布脚本时，这条检查到底算不算数？
 
 在 Mnema 里，提议和生效是两件事。助手通过 MCP 查现行方案、提修改；你在网页上对照新旧版本，审核通过后，新会话才查得到这条要求。旧方案和修改理由留在版本历史里。
+
+在线演示使用浏览器内的 Atlas 示例数据；下图是连接本地数据库的实际工作台。
 
 ![工作台对照待审提议与现行决策](preview.webp)
 

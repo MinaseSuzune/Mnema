@@ -1,60 +1,243 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="一条 CI 检查从提议到生效，看看 Mnema 如何让编程助手查到正确的发布流程。">
-<title>Mnema · 一次发布流程变更</title>
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#f6f6fb;color:#22263a;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
-  header,main{max-width:1160px;margin:auto;padding:0 28px}
-  header{display:flex;align-items:center;gap:20px;height:84px}
-  header strong{font:700 28px Georgia,serif;letter-spacing:-1px;margin-right:auto}
-  header strong::before{content:'';display:inline-block;width:19px;height:22px;margin:0 12px 0 5px;transform:skewY(-13deg);border-radius:4px;background:#5749be;box-shadow:-4px 4px #b7b0f1}
-  a{color:#5146ae;text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
-  main{display:grid;grid-template-columns:2fr 3fr;gap:42px;align-items:center;padding-bottom:32px}
-  small{font-size:13px;color:#6257bb;font-weight:600;letter-spacing:1px}
-  h1{margin:12px 0;font-size:clamp(30px,3vw,40px);line-height:1.28;letter-spacing:-.04em;text-wrap:balance}
-  p{color:#555b71;margin:18px 0 26px}
-  nav{display:grid;gap:6px}
-  button{cursor:pointer;background:none;border:1px solid transparent;border-radius:12px;padding:12px 14px;text-align:left;color:#555b71;font:inherit}
-  button:hover{background:#eeecff}button[aria-pressed=true]{border-color:#d5d0ff;background:#fff;color:#4236ad;box-shadow:0 4px 12px #22295207}
-  button b{font:600 13px ui-monospace,monospace;margin-right:14px;color:#756bbc}
-  figure{margin:0;min-width:0;background:#eeedf7;border:1px solid #e5e2f0;border-radius:22px;padding:22px}
-  img{display:block;width:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 6px 24px #2229520d}
-  .screen{height:clamp(440px,69vh,710px);display:grid;place-items:center;grid-template-rows:100%;grid-template-columns:100%}
-  figcaption{font-size:14px;min-height:3.4em;margin:16px auto 0;max-width:520px;color:#424961;text-align:center}
-  @media(max-width:820px){header{height:64px;gap:14px}header,main{padding-inline:18px}main{display:block}h1{font-size:27px;margin:6px 0}p{margin:8px 0 16px;font-size:15px}nav{grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px}button{font-size:14px;padding:8px}button b{margin-right:6px}figure{padding:12px}.screen{height:auto}img{height:auto;max-height:none}figcaption{margin:12px auto 0}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="亲手审核一条发布提议，再看编程助手在新会话里查到哪一版。">
+  <title>Mnema · 本地决策工作台示例</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
 </head>
 <body>
-<header><strong>Mnema</strong><a href="https://github.com/MinaseSuzune/Mnema#本地运行">本地运行</a><a href="https://github.com/MinaseSuzune/Mnema">GitHub ↗</a></header>
-<main>
-  <section>
-    <small>ATLAS　/　工作台实录</small>
-    <h1>这条检查，已经算进发布流程了吗？</h1>
-    <p>上次上线漏了两张地图瓦片。团队提议让 CI 在发布前检查文件是否齐全。新会话里，编程助手该按哪一版写脚本？</p>
-    <nav aria-label="切换实录画面">
-      <button aria-pressed="true" data-image="before.webp" data-caption="待审提议已经存在。此时查询发布流程，返回的仍是人工验收后部署的第 19 号记录。"><b>01</b>查现行方案</button>
-      <button aria-pressed="false" data-image="review.webp" data-caption="对照原方案和新提议，核对检查命令、失败条件和修改理由后，开发者批准了第 20 号记录。"><b>02</b>审核提议</button>
-      <button aria-pressed="false" data-image="after.webp" data-caption="再问同一个问题，现行记录已经换成第 20 号。CI 先执行 pnpm check:tiles，失败就停止发布。"><b>03</b>原题重查</button>
-      <button aria-pressed="false" data-image="history.webp" data-caption="旧方案保留在历史里。沿着版本记录，可以找回这次变更的理由和复盘原文。"><b>04</b>回看历史</button>
-    </nav>
-  </section>
-  <figure><div class="screen"><img src="before.webp" alt="Atlas 工作台：查现行方案"></div><figcaption aria-live="polite"></figcaption></figure>
-</main>
-<script>
-  const steps = document.querySelectorAll('nav button');
-  const screenImage = document.querySelector('img');
-  function select(step) {
-    for (const button of steps) button.setAttribute('aria-pressed', String(step === button));
-    screenImage.src = step.dataset.image;
-    screenImage.alt = 'Atlas 工作台：' + step.textContent.slice(2);
-    document.querySelector('figcaption').textContent = step.dataset.caption;
-  }
-  for (const step of steps) step.onclick = () => select(step);
-  select(steps[0]);
-</script>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://github.com/MinaseSuzune/Mnema" aria-label="Mnema GitHub 仓库">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5.5" width="13" height="15" rx="3" transform="skewY(-11)" fill="#b3acee"></rect>
+          <rect x="7.5" y="4" width="13" height="15" rx="3" transform="skewY(-11)" fill="#4f46b5"></rect>
+        </svg>
+        <span class="brand-name">Mnema</span>
+      </a>
+      <nav class="site-nav" aria-label="项目入口">
+        <a href="https://github.com/MinaseSuzune/Mnema#本地运行">本地运行</a>
+        <a href="https://github.com/MinaseSuzune/Mnema" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">流程改了，新会话怎么知道？</h1>
+      <p class="intro-copy">审核提议 #20，再开一个会话查发布流程。</p>
+    </section>
+
+    <section
+      class="workbench"
+      id="workbench"
+      aria-label="Mnema 双端交互示例"
+      data-review-state="pending"
+      data-view="review"
+      data-query-version="19"
+      data-needs-requery="false"
+    >
+      <!-- 左侧：编程助手（MCP） -->
+      <aside class="pane pane-mcp" aria-label="编程助手 MCP 侧">
+        <div class="pane-head">
+          <div class="pane-title-group">
+            <h2 class="pane-title">编程助手</h2>
+            <span class="pane-role mono">MCP</span>
+          </div>
+          <span class="session-readout mono" data-el="session-label">会话 #1</span>
+        </div>
+
+        <div class="pane-body mcp-body">
+          <section class="mcp-block mcp-query" aria-label="现行决策查询">
+            <div class="block-meta">
+              <code class="tool-name">search_knowledge</code>
+              <span class="status-text mono" data-el="query-badge">现行方案</span>
+            </div>
+
+            <div class="query-result">
+              <div class="result-head">
+                <strong class="result-id mono" data-el="query-id">#19</strong>
+                <span class="result-title">Atlas 发布流程</span>
+              </div>
+
+              <div class="steps-viewport" data-el="query-steps">
+                <ol class="step-list step-list-19">
+                  <li>构建预览站</li>
+                  <li>人工验收后部署</li>
+                </ol>
+                <ol class="step-list step-list-20">
+                  <li class="step-added">CI 先运行 <code>pnpm check:tiles</code>，失败就停</li>
+                  <li>构建预览站</li>
+                  <li>人工验收后部署</li>
+                </ol>
+              </div>
+            </div>
+
+            <p class="mcp-note" data-el="query-note" aria-live="polite">
+              提议尚未生效。
+            </p>
+          </section>
+
+          <section class="mcp-block mcp-proposal" aria-label="已提交的替代提议">
+            <div class="block-meta">
+              <code class="tool-name">propose_decision</code>
+              <span class="proposal-id mono">#20</span>
+              <span class="status-text" data-el="mcp-proposal-status">待网页审核</span>
+            </div>
+            <p class="proposal-summary">
+              把地图瓦片检查加到发布流程的第一步。
+            </p>
+            <p class="proposal-reason"><code>pnpm check:tiles</code></p>
+          </section>
+        </div>
+
+        <div class="pane-foot mcp-foot">
+          <button type="button" class="btn btn-mcp-primary" data-action="requery">
+            开新会话查询
+          </button>
+          <button type="button" class="btn btn-mcp-ghost" data-action="history">
+            查看版本历史 →
+          </button>
+        </div>
+      </aside>
+
+      <!-- 中间：权限分界线 -->
+      <div class="seam" aria-hidden="true"></div>
+
+      <!-- 右侧：Mnema 网页审核台 -->
+      <section class="pane pane-web" aria-label="Mnema 网页审核端">
+        <div class="pane-head web-head">
+          <h2 class="pane-title">审核台</h2>
+          <div class="segmented" role="tablist" aria-label="网页端视图切换">
+            <button
+              type="button"
+              role="tab"
+              id="tab-review"
+              aria-selected="true"
+              aria-controls="panel-review"
+              data-tab="review"
+            >变更提议</button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-history"
+              aria-selected="false"
+              aria-controls="panel-history"
+              data-tab="history"
+            >版本历史</button>
+          </div>
+        </div>
+
+        <div class="pane-body web-body">
+          <!-- 视图一：审核提议 -->
+          <div
+            class="web-panel panel-review"
+            id="panel-review"
+            role="tabpanel"
+            aria-labelledby="tab-review"
+            data-panel="review"
+          >
+            <div class="record-head">
+              <div class="record-ident">
+                <span class="record-name">Atlas 发布流程</span>
+                <span class="record-ref mono">#19 → #20</span>
+              </div>
+              <span class="decision-state" data-el="review-status">待审核</span>
+            </div>
+
+            <div class="diff-block" aria-label="流程变更对比">
+              <div class="diff-label">发布步骤</div>
+              <ol class="diff-list">
+                <li class="diff-row diff-add">
+                  <span class="diff-mark mono" aria-hidden="true">+</span>
+                  <span class="diff-text">CI 先运行 <code>pnpm check:tiles</code>，失败就停</span>
+                  <span class="diff-tag">新增</span>
+                </li>
+                <li class="diff-row diff-keep">
+                  <span class="diff-mark mono" aria-hidden="true">·</span>
+                  <span class="diff-text">构建预览站</span>
+                  <span class="diff-tag">保留</span>
+                </li>
+                <li class="diff-row diff-keep">
+                  <span class="diff-mark mono" aria-hidden="true">·</span>
+                  <span class="diff-text">人工验收后部署</span>
+                  <span class="diff-tag">保留</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="reason-block">
+              <div class="reason-meta">
+                <span>提议理由</span>
+              </div>
+              <p class="reason-text">
+                上次发布漏了两张地图瓦片，人工抽查没有发现。
+              </p>
+            </div>
+
+            <p class="review-feedback" data-el="review-feedback" aria-live="polite">
+            </p>
+          </div>
+
+          <!-- 视图二：版本历史 -->
+          <div
+            class="web-panel panel-history"
+            id="panel-history"
+            role="tabpanel"
+            aria-labelledby="tab-history"
+            data-panel="history"
+            hidden
+          >
+            <div class="record-head">
+              <div class="record-ident">
+                <span class="record-name">Atlas 发布流程</span>
+              </div>
+              <span class="history-count mono" data-el="history-count">1 个版本</span>
+            </div>
+
+            <ol class="timeline">
+              <li class="timeline-item" data-history-item="20" hidden>
+                <div class="timeline-head">
+                  <strong class="mono">#20</strong>
+                  <span class="timeline-status" data-el="history-status-20">现行</span>
+                </div>
+                <p class="timeline-body">
+                  CI 先运行 <code>pnpm check:tiles</code>，失败就停；通过后构建预览站，人工验收后部署。
+                </p>
+                <p class="timeline-meta">理由：上次发布漏了两张地图瓦片，人工抽查没有发现。</p>
+              </li>
+
+              <li class="timeline-item" data-history-item="19">
+                <div class="timeline-head">
+                  <strong class="mono">#19</strong>
+                  <span class="timeline-status" data-el="history-status-19">现行</span>
+                </div>
+                <p class="timeline-body">构建预览站，人工验收后部署。</p>
+                <p class="timeline-meta">理由：上线前检查地图能否正常加载。</p>
+              </li>
+            </ol>
+
+            <p class="history-foot-note" data-el="history-note">
+              仅收录已生效的决策。
+            </p>
+          </div>
+        </div>
+
+        <div class="pane-foot web-foot">
+          <div class="decision-actions">
+            <button type="button" class="btn btn-approve" data-action="approve">批准 #20</button>
+            <button type="button" class="btn btn-reject" data-action="reject">拒绝</button>
+          </div>
+          <button type="button" class="btn btn-next" data-action="next" hidden>开新会话查询</button>
+          <button type="button" class="btn btn-reset" data-action="reset">重置示例</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="stage-footer">Atlas 示例 · 仅在浏览器内运行，未连接模型</footer>
+  </main>
 </body>
 </html>
